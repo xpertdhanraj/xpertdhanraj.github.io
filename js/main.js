@@ -5,6 +5,8 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const repoUrl = (id) => `${profile.github}/${id}`;
   const CATEGORY = { fullstack: "Full Stack", ml: "Machine Learning", ds: "Data Science" };
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reducedMotion) document.documentElement.classList.add("motion-ready");
   // colour names in data.js → space accent colours
   const pad2 = (n) => String(n).padStart(2, "0");
 
@@ -19,7 +21,9 @@
   /* ---------- Hero ---------- */
   $("#profile-photo").src = profile.photo;
   const [first, ...rest] = profile.name.split(" ");
-  $("#hero-name").innerHTML = `${esc(first)}<em>${esc(rest.join(" "))}</em>`;
+  let letterIndex = 0;
+  const nameLine = (text, className = "") => `<span class="name-line ${className}" aria-hidden="true">${Array.from(text).map((letter) => `<span class="name-letter" style="--letter-delay:${letterIndex++ * 55}ms">${esc(letter)}</span>`).join("")}</span>`;
+  $("#hero-name").innerHTML = `${nameLine(first)}${rest.length ? nameLine(rest.join(" "), "name-last") : ""}`;
   $("#hero-intro").textContent = profile.intro;
   const waNumber = profile.phoneRaw.replace(/\D/g, "");
   $("#hero-socials").innerHTML = [
@@ -31,6 +35,7 @@
 
   (function typewriter() {
     const el = $("#typed");
+    if (reducedMotion) { el.textContent = profile.roles[0]; return; }
     let role = 0, i = 0, deleting = false;
     const tick = () => {
       const word = profile.roles[role];
@@ -50,7 +55,7 @@
 
   /* ---------- Skills ---------- */
   $("#skills-grid").innerHTML = skills.map((s, i) => `
-    <div class="skill-card reveal">
+    <div class="skill-card reveal" style="--reveal-delay:${i * 80}ms">
       <span class="num">${pad2(i + 1)}</span>
       <h3>${esc(s.title)}</h3>
       <div class="tags">${s.items.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
@@ -58,7 +63,7 @@
 
   /* ---------- Projects ---------- */
   $("#projects-grid").innerHTML = projects.map((p, i) => `
-    <article class="panel project" style="animation-delay:${i * 60}ms" data-category="${p.category}" data-id="${p.id}" tabindex="0" aria-label="${esc(p.title)} details">
+    <article class="panel project reveal" style="--reveal-delay:${i * 80}ms" data-category="${p.category}" data-id="${p.id}" tabindex="0" aria-label="${esc(p.title)} details">
       <div class="shot"><span class="badge">${CATEGORY[p.category]}</span><img src="${p.image}" alt="${esc(p.title)} screenshot" loading="lazy" /></div>
       <div class="body">
         <h3>${esc(p.title)}</h3>
@@ -82,7 +87,7 @@
       document.querySelectorAll(".project").forEach((card) => {
         const show = f === "all" || card.dataset.category === f;
         card.classList.toggle("hide", !show);
-        if (show) { card.style.animation = "none"; card.offsetHeight; card.style.animation = ""; card.style.animationDelay = `${k++ * 60}ms`; }
+        if (show) { card.style.setProperty("--reveal-delay", `${k++ * 80}ms`); card.classList.add("in"); }
       });
     });
   });
@@ -117,8 +122,8 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
   /* ---------- Journey ---------- */
-  $("#timeline").innerHTML = journey.map((j) => `
-    <div class="tl-item reveal">
+  $("#timeline").innerHTML = journey.map((j, i) => `
+    <div class="tl-item reveal" style="--reveal-delay:${i * 100}ms">
       <span class="when">${esc(j.when)}</span>
       <div class="tl-body">
         <h3>${esc(j.title)}</h3>
@@ -193,10 +198,21 @@
   $("#menu-toggle").addEventListener("click", () => $("#nav-links").classList.toggle("open"));
   $("#nav-links").addEventListener("click", (e) => { if (e.target.tagName === "A") $("#nav-links").classList.remove("open"); });
 
-  // Rocket scroll indicator + active nav link
+  // Scroll progress, active navigation, and the hide-on-scroll header.
   const links = [...document.querySelectorAll("#nav-links a")];
   const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
-  const rocket = $("#rocket"), path = rocket.parentElement;
+  const rocket = $("#rocket"), path = rocket.parentElement, nav = $(".nav-wrap"), navBar = $(".nav");
+  let previousScroll = window.scrollY;
+  function moveNavIndicator(link) {
+    if (!link || innerWidth <= 860) {
+      navBar.style.setProperty("--nav-indicator", "translateX(0) scaleX(0)");
+      return;
+    }
+    const navRect = navBar.getBoundingClientRect(), linkRect = link.getBoundingClientRect();
+    const x = linkRect.left - navRect.left;
+    const scale = linkRect.width / navRect.width;
+    navBar.style.setProperty("--nav-indicator", `translateX(${x}px) scaleX(${scale})`);
+  }
   const onScroll = () => {
     const h = document.documentElement;
     const k = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
@@ -204,8 +220,23 @@
     let current = -1;
     sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 160) current = i; });
     links.forEach((a, i) => a.classList.toggle("active", i === current));
+    moveNavIndicator(links[current]);
+    const scrollTop = h.scrollTop;
+    if (Math.abs(scrollTop - previousScroll) > 5 && !$("#nav-links").classList.contains("open")) {
+      nav.classList.toggle("nav-hidden", scrollTop > previousScroll && scrollTop > 120);
+    }
+    previousScroll = scrollTop;
+
+    const timeline = $("#timeline");
+    const timelineRect = timeline.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, (innerHeight * 0.65 - timelineRect.top) / Math.max(1, timelineRect.height)));
+    timeline.style.setProperty("--timeline-progress", progress);
+    timeline.querySelectorAll(".tl-item").forEach((item) => {
+      if (item.getBoundingClientRect().top < innerHeight * 0.65) item.classList.add("reached");
+    });
   };
   addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", () => moveNavIndicator(document.querySelector("#nav-links a.active")));
   onScroll();
 
   // Reveal on scroll
@@ -214,16 +245,24 @@
   }, { threshold: 0.1 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-  // Animated counters
-  document.querySelectorAll("[data-count]").forEach((el) => {
-    const target = +el.dataset.count, suffix = el.dataset.suffix || "", start = performance.now();
-    const step = (t) => {
-      const k = Math.min(1, (t - start) / 1400);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suffix : "");
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  });
+  // Start the statistics only when their row enters the viewport.
+  const stats = $("#stats");
+  const statsObserver = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      const target = +el.dataset.count, suffix = el.dataset.suffix || "";
+      if (reducedMotion) { el.textContent = target + suffix; return; }
+      const start = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - start) / 1400);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suffix : "");
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    observer.unobserve(stats);
+  }, { threshold: 0.35 });
+  statsObserver.observe(stats);
 
   function toast(msg) {
     const t = $("#toast");

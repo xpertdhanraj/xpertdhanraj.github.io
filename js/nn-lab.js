@@ -337,7 +337,7 @@
     const s = state.selected;
     tuner.classList.toggle("on", !!s);
     tRange.disabled = !s;
-    if (!s) { $("tuner-label").textContent = "👆 Click a connection to tune it"; $("tuner-val").textContent = ""; return; }
+    if (!s) { $("tuner-label").textContent = "Click a connection to tune it"; $("tuner-val").textContent = ""; return; }
     const L = net.sizes.length;
     const name = (l, k) => (l === 0 ? `x${k + 1}` : l === L - 1 ? "output" : `h${l}.${k + 1}`);
     $("tuner-label").textContent = `Weight ${name(s.l, s.i)} → ${name(s.l + 1, s.j)}`;
@@ -373,7 +373,7 @@
 
   /* ---------------- Controls ---------------- */
   const playBtn = $("play");
-  function setPlaying(p) { state.playing = p; playBtn.textContent = p ? "❚❚ Pause" : "▶ Train"; }
+  function setPlaying(p) { state.playing = p; playBtn.textContent = p ? "Pause" : "Train"; }
   playBtn.addEventListener("click", () => setPlaying(!state.playing));
   $("step").addEventListener("click", () => { setPlaying(false); trainEpoch(); updateTuner(); render(); });
   $("reset").addEventListener("click", () => { build(); setPlaying(true); });

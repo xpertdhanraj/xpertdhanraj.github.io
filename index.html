@@ -32,6 +32,7 @@
         <li><a href="#github">GitHub</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <span class="nav-indicator" aria-hidden="true"></span>
       <button id="menu-toggle" class="icon-btn" aria-label="Open menu">☰</button>
     </nav>
   </header>
@@ -42,12 +43,12 @@
     <section class="hero wrap">
       <div class="hero-text">
         <p class="eyebrow"><span class="dot-live"></span>Available for internships</p>
-        <h1 id="hero-name"></h1>
+        <h1 id="hero-name" aria-label="Dhanraj Kumar"></h1>
         <p class="typed-line"><span class="prefix">currently → </span><span id="typed"></span><span class="caret">_</span></p>
         <p class="lead" id="hero-intro"></p>
         <div class="btns">
           <a href="#projects" class="btn primary">See my work</a>
-          <a href="#lab" class="btn ghost">Play with the ML lab →</a>
+          <a href="#lab" class="btn ghost">Play with the ML lab</a>
         </div>
         <div class="socials" id="hero-socials"></div>
       </div>
@@ -73,42 +74,80 @@
       <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
     </section>
 
+    <div class="marquee" aria-label="Full Stack, Machine Learning, Data Science, Problem Solving">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Full Stack</span><i>✳</i><span>Machine Learning</span><i>✳</i><span>Data Science</span><i>✳</i><span>Problem Solving</span><i>✳</i>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Full Stack</span><i>✳</i><span>Machine Learning</span><i>✳</i><span>Data Science</span><i>✳</i><span>Problem Solving</span><i>✳</i>
+        </div>
+      </div>
+      <div class="section-divider" aria-hidden="true"><span></span></div>
+    </div>
+
     <!-- ABOUT -->
-    <section id="about" class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">01</span><h2>About <em>me</em></h2></div>
-      <div class="about-grid">
-        <div class="panel reveal" id="about-text"></div>
-        <div class="panel hud reveal">
-          <div class="hud-title">Quick facts</div>
-          <ul class="facts" id="facts"></ul>
+    <section id="about" class="section-band">
+      <div class="wrap section-inner">
+        <header class="sec-head reveal">
+          <span class="sec-label">01 — About</span>
+          <div class="sec-heading"><span class="sec-num" aria-hidden="true">01</span><h2>About <em>me</em></h2></div>
+          <p class="sec-intro">A little about how I think, what I build, and where I hope to go next.</p>
+        </header>
+        <div class="about-grid">
+          <div class="panel reveal" id="about-text"></div>
+          <div class="panel hud reveal">
+            <div class="hud-title">Quick facts</div>
+            <ul class="facts" id="facts"></ul>
+          </div>
         </div>
       </div>
     </section>
+    <div class="section-divider" aria-hidden="true"><span></span></div>
 
     <!-- SKILLS -->
-    <section id="skills" class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">02</span><h2>What I <em>work with</em></h2></div>
-      <div class="skills-grid" id="skills-grid"></div>
+    <section id="skills">
+      <div class="wrap section-inner">
+        <header class="sec-head reveal">
+          <span class="sec-label">02 — Skills</span>
+          <div class="sec-heading"><span class="sec-num" aria-hidden="true">02</span><h2>What I <em>work with</em></h2></div>
+          <p class="sec-intro">The tools and ideas I use to take a project from a first sketch to a working release.</p>
+        </header>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
     </section>
+    <div class="section-divider" aria-hidden="true"><span></span></div>
 
     <!-- PROJECTS -->
-    <section id="projects" class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">03</span><h2>Selected <em>work</em></h2></div>
-      <div class="filters reveal" id="filters" role="tablist">
-        <button class="chip active" data-filter="all">All</button>
-        <button class="chip" data-filter="fullstack">Full Stack</button>
-        <button class="chip" data-filter="ml">Machine Learning</button>
-        <button class="chip" data-filter="ds">Data Science</button>
+    <section id="projects" class="section-band">
+      <div class="wrap section-inner">
+        <header class="sec-head reveal">
+          <span class="sec-label">03 — Selected work</span>
+          <div class="sec-heading"><span class="sec-num" aria-hidden="true">03</span><h2>Selected <em>work</em></h2></div>
+          <p class="sec-intro">A collection of practical builds, experiments, and questions answered with data.</p>
+        </header>
+        <div class="filters reveal" id="filters" role="tablist">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="fullstack">Full Stack</button>
+          <button class="chip" data-filter="ml">Machine Learning</button>
+          <button class="chip" data-filter="ds">Data Science</button>
+        </div>
+        <div class="projects-grid" id="projects-grid"></div>
       </div>
-      <div class="projects-grid" id="projects-grid"></div>
     </section>
+    <div class="section-divider" aria-hidden="true"><span></span></div>
 
     <!-- LIVE ML LAB -->
-    <section id="lab" class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">04</span><h2>A neural network <em>you can poke at</em></h2></div>
-      <p class="sec-sub reveal">I wrote this small neural network from scratch in plain JavaScript, with no ML libraries: forward pass, backpropagation and the Adam optimiser. It is training live in your browser right now. Every line is a weight: <b>click one and drag the slider to change it by hand</b>, then watch the decision boundary react. You can also click the plot to add your own points.</p>
+    <section id="lab">
+      <div class="wrap section-inner">
+        <header class="sec-head reveal">
+          <span class="sec-label">04 — Interactive lab</span>
+          <div class="sec-heading"><span class="sec-num" aria-hidden="true">04</span><h2>A neural network <em>you can poke at</em></h2></div>
+          <p class="sec-intro">A small, from-scratch model. Change its inputs and weights, then watch it learn.</p>
+        </header>
+        <p class="sec-sub reveal">I wrote this small neural network from scratch in plain JavaScript, with no ML libraries: forward pass, backpropagation and the Adam optimiser. It is training live in your browser right now. Every line is a weight: <b>click one and drag the slider to change it by hand</b>, then watch the decision boundary react. You can also click the plot to add your own points.</p>
 
-      <div class="lab panel reveal" id="lab-root">
+        <div class="lab panel reveal" id="lab-root">
         <aside class="lab-controls">
           <div class="ctrl">
             <label>Dataset</label>
@@ -144,7 +183,7 @@
             <input type="range" id="noise" min="0" max="40" value="10" />
           </div>
           <div class="lab-buttons">
-            <button class="btn primary small" id="play">❚❚ Pause</button>
+            <button class="btn primary small" id="play">Pause</button>
             <button class="btn ghost small" id="step" title="Train one epoch">Step</button>
             <button class="btn ghost small" id="reset" title="Re-initialise weights">Reset</button>
           </div>
@@ -162,7 +201,7 @@
               <div class="view-title">The network <small>· orange = positive weight, blue = negative</small></div>
               <canvas id="net" width="560" height="360"></canvas>
               <div class="tuner" id="tuner">
-                <span id="tuner-label">👆 Click a connection to tune it</span>
+                <span id="tuner-label">Click a connection to tune it</span>
                 <input type="range" id="tuner-range" min="-4" max="4" step="0.01" disabled />
                 <output id="tuner-val"></output>
               </div>
@@ -174,48 +213,70 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
     </section>
+    <div class="section-divider" aria-hidden="true"><span></span></div>
 
     <!-- GITHUB -->
-    <section id="github" class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">05</span><h2>Recently on <em>GitHub</em></h2></div>
-      <div class="panel gh reveal">
-        <div class="gh-head">
-          <img id="gh-avatar" alt="" hidden />
-          <div>
-            <h3 id="gh-name">@xpertdhanraj</h3>
-            <p id="gh-bio" class="muted">Loading from GitHub…</p>
+    <section id="github" class="section-band">
+      <div class="wrap section-inner">
+        <header class="sec-head reveal">
+          <span class="sec-label">05 — Open source</span>
+          <div class="sec-heading"><span class="sec-num" aria-hidden="true">05</span><h2>Recently on <em>GitHub</em></h2></div>
+          <p class="sec-intro">A live snapshot of what I’m building and sharing in the open.</p>
+        </header>
+        <div class="panel gh reveal">
+          <div class="gh-head">
+            <img id="gh-avatar" alt="" hidden />
+            <div>
+              <h3 id="gh-name">@xpertdhanraj</h3>
+              <p id="gh-bio" class="muted">Loading from GitHub…</p>
+            </div>
+            <a class="btn ghost small" id="gh-link" target="_blank" rel="noopener">View profile</a>
           </div>
-          <a class="btn ghost small" id="gh-link" target="_blank" rel="noopener">View profile →</a>
+          <div class="gh-stats" id="gh-stats"></div>
+          <div class="gh-repos" id="gh-repos"></div>
         </div>
-        <div class="gh-stats" id="gh-stats"></div>
-        <div class="gh-repos" id="gh-repos"></div>
       </div>
     </section>
+    <div class="section-divider" aria-hidden="true"><span></span></div>
 
     <!-- JOURNEY -->
-    <section id="journey" class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">06</span><h2>The <em>journey</em> so far</h2></div>
-      <div class="timeline" id="timeline"></div>
+    <section id="journey">
+      <div class="wrap section-inner">
+        <header class="sec-head reveal">
+          <span class="sec-label">06 — Journey</span>
+          <div class="sec-heading"><span class="sec-num" aria-hidden="true">06</span><h2>The <em>journey</em> so far</h2></div>
+          <p class="sec-intro">A few milestones in a path that’s still very much in progress.</p>
+        </header>
+        <div class="timeline" id="timeline"></div>
+      </div>
     </section>
+    <div class="section-divider" aria-hidden="true"><span></span></div>
 
     <!-- CONTACT -->
-    <section id="contact" class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">07</span><h2>Say <em>hello</em></h2></div>
-      <div class="contact-grid">
-        <div class="panel reveal">
-          <h3 class="contact-title">Got an internship, a project, or a question about something here?</h3>
-          <p class="muted">I reply to every message, usually within a day. Email is best, but WhatsApp works too.</p>
-          <div class="contact-list" id="contact-list"></div>
+    <section id="contact" class="section-band">
+      <div class="wrap section-inner">
+        <header class="sec-head reveal">
+          <span class="sec-label">07 — Contact</span>
+          <div class="sec-heading"><span class="sec-num" aria-hidden="true">07</span><h2>Say <em>hello</em></h2></div>
+          <p class="sec-intro">Have an idea, an opportunity, or a question? I’d be glad to hear from you.</p>
+        </header>
+        <div class="contact-grid">
+          <div class="panel reveal">
+            <h3 class="contact-title">Got an internship, a project, or a question about something here?</h3>
+            <p class="muted">I reply to every message, usually within a day. Email is best, but WhatsApp works too.</p>
+            <div class="contact-list" id="contact-list"></div>
+          </div>
+          <form class="panel reveal" id="contact-form">
+            <label>Your name<input name="name" required autocomplete="name" /></label>
+            <label>Your email<input name="email" type="email" required autocomplete="email" /></label>
+            <label>Message<textarea name="message" rows="5" required></textarea></label>
+            <button class="btn primary" type="submit">Send message</button>
+            <p class="form-hint">Opens your email app with the message ready to send.</p>
+          </form>
         </div>
-        <form class="panel reveal" id="contact-form">
-          <label>Your name<input name="name" required autocomplete="name" /></label>
-          <label>Your email<input name="email" type="email" required autocomplete="email" /></label>
-          <label>Message<textarea name="message" rows="5" required></textarea></label>
-          <button class="btn primary" type="submit">Send message</button>
-          <p class="form-hint">Opens your email app with the message ready to send.</p>
-        </form>
       </div>
     </section>
   </main>
