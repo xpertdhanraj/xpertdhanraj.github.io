@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhanraj Kumar · Full-Stack Developer & ML Enthusiast</title>
+  <meta name="description" content="Portfolio of Dhanraj Kumar: Computer Science student, full-stack developer, machine learning and data science enthusiast." />
+  <meta name="theme-color" content="#0e0f13" />
+  <meta property="og:title" content="Dhanraj Kumar · Portfolio" />
+  <meta property="og:description" content="Full-stack, machine learning and data science projects, plus a live neural network you can train in the browser." />
+  <meta property="og:image" content="assets/profile.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230e0f13'/><text x='50' y='70' font-size='62' text-anchor='middle' font-family='Georgia,serif' font-style='italic' fill='%23ece6d9'>d</text><circle cx='76' cy='28' r='9' fill='%23ff6a3d'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="space" aria-hidden="true"></canvas>
+
+  <!-- Rocket scroll indicator -->
+  <div class="flight-path" aria-hidden="true"><div class="rocket" id="rocket"></div></div>
+
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a href="#top" class="logo">Dhanraj<em>Kumar</em></a>
+      <ul id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#lab">ML Lab</a></li>
+        <li><a href="#github">GitHub</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="menu-toggle" class="icon-btn" aria-label="Open menu">☰</button>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="dot-live"></span>Available for internships</p>
+        <h1 id="hero-name"></h1>
+        <p class="typed-line"><span class="prefix">currently → </span><span id="typed"></span><span class="caret">_</span></p>
+        <p class="lead" id="hero-intro"></p>
+        <div class="btns">
+          <a href="#projects" class="btn primary">See my work</a>
+          <a href="#lab" class="btn ghost">Play with the ML lab →</a>
+        </div>
+        <div class="socials" id="hero-socials"></div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orbit-system">
+          <div class="orbit o1"><span class="moon m1"></span></div>
+          <div class="orbit o2"><span class="moon m2"></span></div>
+          <div class="orbit o3"><span class="moon m3"></span></div>
+          <div class="avatar"><img id="profile-photo" alt="Portrait of Dhanraj Kumar" /></div>
+          <span class="orbit-tag t1">Full Stack</span>
+          <span class="orbit-tag t2">Machine Learning</span>
+          <span class="orbit-tag t3">Data Science</span>
+        </div>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat"><b data-count="6">0</b><span>projects built &amp; tested</span></div>
+        <div class="stat"><b data-count="20" data-suffix="+">0</b><span>technologies</span></div>
+        <div class="stat"><b data-count="3">0</b><span>areas: web, ML, data</span></div>
+        <div class="stat"><b data-count="98" data-suffix="%">0</b><span>best model accuracy</span></div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">01</span><h2>About <em>me</em></h2></div>
+      <div class="about-grid">
+        <div class="panel reveal" id="about-text"></div>
+        <div class="panel hud reveal">
+          <div class="hud-title">Quick facts</div>
+          <ul class="facts" id="facts"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">02</span><h2>What I <em>work with</em></h2></div>
+      <div class="skills-grid" id="skills-grid"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">03</span><h2>Selected <em>work</em></h2></div>
+      <div class="filters reveal" id="filters" role="tablist">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="fullstack">Full Stack</button>
+        <button class="chip" data-filter="ml">Machine Learning</button>
+        <button class="chip" data-filter="ds">Data Science</button>
+      </div>
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- LIVE ML LAB -->
+    <section id="lab" class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">04</span><h2>A neural network <em>you can poke at</em></h2></div>
+      <p class="sec-sub reveal">I wrote this small neural network from scratch in plain JavaScript, with no ML libraries: forward pass, backpropagation and the Adam optimiser. It is training live in your browser right now. Every line is a weight: <b>click one and drag the slider to change it by hand</b>, then watch the decision boundary react. You can also click the plot to add your own points.</p>
+
+      <div class="lab panel reveal" id="lab-root">
+        <aside class="lab-controls">
+          <div class="ctrl">
+            <label>Dataset</label>
+            <div class="seg" id="ds-buttons">
+              <button data-ds="circles" class="active">Circles</button>
+              <button data-ds="xor">XOR</button>
+              <button data-ds="moons">Moons</button>
+              <button data-ds="spiral">Spiral</button>
+            </div>
+          </div>
+          <div class="ctrl">
+            <label>Hidden layers <output id="layers-out">2</output></label>
+            <input type="range" id="layers" min="1" max="3" value="2" />
+          </div>
+          <div class="ctrl">
+            <label>Neurons per layer <output id="neurons-out">6</output></label>
+            <input type="range" id="neurons" min="2" max="8" value="6" />
+          </div>
+          <div class="ctrl">
+            <label>Learning rate <output id="lr-out">0.03</output></label>
+            <input type="range" id="lr" min="0" max="6" value="3" />
+          </div>
+          <div class="ctrl">
+            <label>Activation</label>
+            <div class="seg" id="act-buttons">
+              <button data-act="tanh" class="active">tanh</button>
+              <button data-act="relu">ReLU</button>
+              <button data-act="sigmoid">sigmoid</button>
+            </div>
+          </div>
+          <div class="ctrl">
+            <label>Noise <output id="noise-out">10%</output></label>
+            <input type="range" id="noise" min="0" max="40" value="10" />
+          </div>
+          <div class="lab-buttons">
+            <button class="btn primary small" id="play">❚❚ Pause</button>
+            <button class="btn ghost small" id="step" title="Train one epoch">Step</button>
+            <button class="btn ghost small" id="reset" title="Re-initialise weights">Reset</button>
+          </div>
+        </aside>
+
+        <div class="lab-main">
+          <div class="lab-metrics">
+            <div><span>Epoch</span><b id="m-epoch">0</b></div>
+            <div><span>Loss</span><b id="m-loss">-</b></div>
+            <div><span>Accuracy</span><b id="m-acc">-</b></div>
+            <div><span>Parameters</span><b id="m-params">-</b></div>
+          </div>
+          <div class="lab-views">
+            <div class="view">
+              <div class="view-title">The network <small>· orange = positive weight, blue = negative</small></div>
+              <canvas id="net" width="560" height="360"></canvas>
+              <div class="tuner" id="tuner">
+                <span id="tuner-label">👆 Click a connection to tune it</span>
+                <input type="range" id="tuner-range" min="-4" max="4" step="0.01" disabled />
+                <output id="tuner-val"></output>
+              </div>
+            </div>
+            <div class="view">
+              <div class="view-title">Decision boundary <small>· click adds <b style="color:#ff6a3d">●</b>, shift/right-click adds <b style="color:#8fb2c9">●</b></small></div>
+              <canvas id="boundary" width="360" height="360"></canvas>
+              <canvas id="loss-chart" width="360" height="70"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB -->
+    <section id="github" class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">05</span><h2>Recently on <em>GitHub</em></h2></div>
+      <div class="panel gh reveal">
+        <div class="gh-head">
+          <img id="gh-avatar" alt="" hidden />
+          <div>
+            <h3 id="gh-name">@xpertdhanraj</h3>
+            <p id="gh-bio" class="muted">Loading from GitHub…</p>
+          </div>
+          <a class="btn ghost small" id="gh-link" target="_blank" rel="noopener">View profile →</a>
+        </div>
+        <div class="gh-stats" id="gh-stats"></div>
+        <div class="gh-repos" id="gh-repos"></div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey" class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">06</span><h2>The <em>journey</em> so far</h2></div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">07</span><h2>Say <em>hello</em></h2></div>
+      <div class="contact-grid">
+        <div class="panel reveal">
+          <h3 class="contact-title">Got an internship, a project, or a question about something here?</h3>
+          <p class="muted">I reply to every message, usually within a day. Email is best, but WhatsApp works too.</p>
+          <div class="contact-list" id="contact-list"></div>
+        </div>
+        <form class="panel reveal" id="contact-form">
+          <label>Your name<input name="name" required autocomplete="name" /></label>
+          <label>Your email<input name="email" type="email" required autocomplete="email" /></label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <button class="btn primary" type="submit">Send message</button>
+          <p class="form-hint">Opens your email app with the message ready to send.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> Dhanraj Kumar. Designed and hand-coded, no templates.</span>
+    <a href="#top" class="to-top">Back to top ↑</a>
+  </footer>
+
+  <!-- Project details modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <article class="panel modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="icon-btn modal-close" data-close aria-label="Close">✕</button>
+      <div id="modal-body"></div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/nn-lab.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
